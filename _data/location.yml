@@ -17,3 +17,4 @@ en:
   building: "New Millennium Hall"
 # 지도 검색은 한국어 학교명과 건물명을 조합합니다. 필요할 때만 직접 지정합니다.
 # map_query: "연세대학교 신촌캠퍼스 새천년관"
+google_maps_url: "https://maps.app.goo.gl/1zg1Bm8hLVqBXrD86"

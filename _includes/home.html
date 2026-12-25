@@ -1,7 +1,7 @@
 {% if page.lang == 'en' %}
 <section class="hero"><video muted="" loop="" playsinline="" preload="metadata" poster="{{ '/assets/media/building.jpg' | relative_url }}" aria-label="Silent video of a Yonsei University building"><source src="{{ '/assets/media/building.mp4' | relative_url }}" type="video/mp4"></video>
     <button class="pause" type="button">Play video</button><div class="plaque"><h1>{{ page.description | escape }}</h1>
-
+    <p class="affiliation"><span>Digital Innovation and Technology Management Lab</span> <span>Graduate School of Information, {{ site.data.location.en.university | escape }}</span></p>
     <div class="acts"><a class="btn inv" href="{{ '/en/about/' | relative_url }}">About the lab</a><a class="btn ghost" href="{{ '/en/publications/' | relative_url }}">View papers</a></div></div></section>
 {% else %}
 <section class="hero"><video muted="" loop="" playsinline="" preload="metadata" poster="{{ '/assets/media/building.jpg' | relative_url }}" aria-label="연세대학교 건물 영상, 소리 없음"><source src="{{ '/assets/media/building.mp4' | relative_url }}" type="video/mp4"></video>

@@ -8,6 +8,8 @@
     {% for entry in site.data.navigation %}
     <a href="{{ entry[page.lang] | relative_url }}"{% if active == entry.key %} aria-current="page"{% endif %}>{% if page.lang == 'ko' %}{{ entry.label_ko }}{% else %}{{ entry.label_en }}{% endif %}</a>
     {% endfor %}
-    {% if page.alternate %}<a class="lang" href="{{ page.alternate | relative_url }}" lang="{% if page.lang == 'ko' %}en{% else %}ko{% endif %}">{% if page.lang == 'ko' %}English{% else %}한국어{% endif %}</a>{% endif %}
   </nav>
+  {% comment %}One language link for every width. It stays outside the nav so it is visible while the menu is closed.
+  Keep the nav right after the button: site.css opens it with .menu[aria-expanded=true]+nav.{% endcomment %}
+  {% if page.alternate %}{% if page.lang == 'ko' %}<a class="lang" href="{{ page.alternate | relative_url }}" lang="en" hreflang="en" aria-label="English version (EN)"><span class="long">English</span><span class="short">EN</span></a>{% else %}<a class="lang" href="{{ page.alternate | relative_url }}" lang="ko" hreflang="ko" aria-label="한국어 페이지로 보기">한국어</a>{% endif %}{% endif %}
 </div></header>

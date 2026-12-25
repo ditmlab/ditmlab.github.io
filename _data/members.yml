@@ -91,7 +91,8 @@ alumni:
       email_id: "haram"
       name_ko: "이하람"
       name_en: "Haram Lee"
-      role: "MS Student"
+      role: "MS, 2026"
+      role_ko: "석사 졸업 · 2026"
       photo: "/assets/media/avatar-placeholder.svg"
       tags:
         - "Human–AI Interaction"

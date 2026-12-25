@@ -159,6 +159,8 @@
   year: 2018
   tags: ["DT"]
   url: https://doi.org/10.5392/JKCA.2018.18.05.490
+  authors_en: "Kyeongseok Heo, Sukwoong Choi, Namil Kim*, and Wonjoon Kim"
+  venue_en: "The Journal of the Korea Contents Association"
   featured: false
 
 - title: "The Effect of Alliance Activity on Patent Litigation: In the Case of Printed Electronics"
@@ -168,6 +170,8 @@
   year: 2018
   tags: ["TM"]
   url: https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002336423
+  authors_en: "Minjeong Kang, Jaewon Yoo, Wonjoon Kim*, and Namil Kim"
+  venue_en: "Journal of Korea Technology Innovation Society"
   featured: false
 
 - title: "Learning from Others' Failure and Successful Innovation in Entrepreneurship: Evidence from France"
@@ -177,6 +181,8 @@
   year: 2018
   tags: ["TM"]
   url: https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002369636
+  authors_en: "Carole Hascoet, Namil Kim, Wonjoon Kim, and Jae Won Kang*"
+  venue_en: "The Journal of Small Business Innovation"
   featured: false
 
 - title: "The effect of patent protection on firms’ market value: The case of the renewable energy sector"

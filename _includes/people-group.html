@@ -7,7 +7,7 @@
         {% include portrait.html person=person sizes="(max-width: 599px) 80px, (min-width: 720px) and (max-width: 899px) 96px, 112px" %}
         <div>
           <h3>{% if page.lang == 'en' %}{{ person.name_en | default: person.name_ko | escape }}{% else %}{{ person.name_ko | default: person.name_en | escape }}{% endif %}</h3>
-          <p class="src">{{ person.role | escape }}{% if person.from %}, {{ person.from | escape }}{% endif %}</p>
+          <p class="src">{% if page.lang == 'ko' %}{{ person.role_ko | default: person.role | escape }}{% else %}{{ person.role | escape }}{% endif %}{% if person.from %}, {{ person.from | escape }}{% endif %}</p>
           {% if person.tags.size > 0 %}<ul class="plain">{% for tag in person.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
           {% if person.email_id and person.email_id != '' %}<p>{{ person.email_id | escape }} [at] yonsei.ac.kr</p>{% endif %}
           {% if person.achievements.size > 0 %}

@@ -36,10 +36,12 @@ main:focus{outline:0}
 .brand{display:grid;text-decoration:none;color:var(--blue);line-height:1.3;padding-block:8px}
 .brand strong{font-size:1.375rem;letter-spacing:-.01em}
 .brand span{font-size:.8125rem;color:var(--muted)}
-.top nav{display:flex;gap:4px}
-.top nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:1rem}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a,.top .lang{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:1rem}
 .top nav a[aria-current]{color:var(--blue);font-weight:600;box-shadow:inset 0 -3px var(--blue)}
-.top nav .lang{margin-left:12px;color:var(--muted)}
+/* The language link follows the nav. -8px turns the 24px header gap into the 16px it had inside the nav. */
+.top .lang{flex:none;margin-left:-8px;color:var(--muted);white-space:nowrap}
+.lang .short{display:none}
 .menu{display:none}
 .me .top{background:var(--wash)}
 
@@ -177,7 +179,7 @@ details[open]>summary::after{content:"−"!important}
 .boxbar button{min-height:44px;padding:0 16px;border:1px solid var(--pale);background:transparent;cursor:pointer}
 
 @media (hover:hover) and (pointer:fine){
-.top nav a:hover,.pub a:hover,.row a:hover{color:var(--blue);text-decoration-color:currentColor}
+.top nav a:hover,.top .lang:hover,.pub a:hover,.row a:hover{color:var(--blue);text-decoration-color:currentColor}
 .btn:hover{background:var(--deep)}
 .btn.inv:hover{background:var(--pale)}
 .btn.quiet:hover{background:var(--tint)}
@@ -185,9 +187,16 @@ details[open]>summary::after{content:"−"!important}
 @media (max-width:899px){
 :root{--bar:64px}
 .menu{display:block;min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;cursor:pointer}
-.lab .top nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:8px var(--gut) 24px;border-bottom:1px solid var(--line);max-height:calc(100dvh - var(--bar));overflow-y:auto}
+.lab .top nav{display:none;position:absolute;inset:100% 0 auto;margin:0;background:var(--paper);padding:8px var(--gut) 24px;border-bottom:1px solid var(--line);max-height:calc(100dvh - var(--bar));overflow-y:auto}
 .lab .menu[aria-expanded=true]+nav{display:grid}
 .lab .top nav a{min-height:52px;padding:0;font-size:1.125rem;margin:0;box-shadow:none}
+/* Hold the menu at the right edge even before the script sets the mobile tab order. */
+.lab .top>.wrap{gap:8px}
+.lab .top .brand{margin-right:auto}
+.lab .menu{flex:none;order:1}
+.lab .top .lang{justify-content:center;min-width:44px;margin-left:0;padding:0 11px;border:1px solid var(--line);color:var(--ink)}
+.lang .long{display:none}
+.lang .short{display:inline}
 .me .top>.wrap{gap:8px}
 .me .top nav{gap:0}
 .me .top nav a{padding:0 8px}
@@ -217,6 +226,9 @@ details[open]>summary::after{content:"−"!important}
 .steps{grid-template-columns:minmax(0,1fr)}
 .steps>:last-child{text-align:left}
 .brand strong{font-size:1.25rem}
+}
+@media (max-width:359px){
+.lab .menu{padding-inline:12px}
 }
 @media (prefers-reduced-motion:reduce){
 .btn{transition:none}
@@ -265,10 +277,13 @@ html[lang="en"] .page-publications .corresp{position:static;padding:7px 0 3px}
 }
 .page-publications .year>div>.pub:first-child{padding-top:0}
 
+/* Home news. One column: every story in date order, each under its own rule.
+   Two columns from 1100px: the photo story on the left, the other stories on the right. */
 .opus-news{--edge:max(var(--gut),calc((100% - var(--wrap))/2));padding-block:48px clamp(72px,9vw,128px)}
 .opus-news h2{margin:0 var(--edge) 20px;font-size:1.5625rem;color:var(--blue)}
-.opus-news article{position:relative}
-.opus-news img{background:var(--tint)}
+.opus-news article{position:relative;margin-inline:var(--edge);padding-block:24px;border-top:1px solid var(--line)}
+.opus-news .btn{margin:8px var(--edge) 0}
+.opus-news img{width:100%;background:var(--tint)}
 .opus-news .opus-copy{display:grid;gap:8px;min-width:0}
 .opus-news .opus-copy p{max-width:40em}
 .opus-news .opus-meta{display:flex;flex-wrap:wrap;gap:0 12px;color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
@@ -277,27 +292,26 @@ html[lang="en"] .page-publications .corresp{position:static;padding:7px 0 3px}
 .opus-news h3 a{text-decoration-color:var(--line)}
 .opus-news h3 a::after{content:"";position:absolute;inset:0}
 
-.opus-news .opus-lead img{width:calc(100% - 20px);aspect-ratio:4/3;max-height:780px;object-fit:cover;object-position:50% 35%}
-.opus-news .opus-lead .opus-copy{gap:12px;margin:24px var(--edge) 0}
-.opus-news .opus-lead h3{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.25;letter-spacing:-.025em}
+.opus-news .opus-lead img{max-width:680px;aspect-ratio:4/3;max-height:780px;object-fit:cover;object-position:50% 35%}
+.opus-news .opus-lead .opus-copy{gap:12px;margin-top:20px}
+.opus-news .opus-lead h3{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.25;letter-spacing:-.025em}
 .opus-news .opus-lead h3+p{font-size:1.1875rem;line-height:1.65}
 
-.opus-news .opus-rest{margin:40px var(--edge) 0}
-.opus-news .opus-rest article{padding-block:24px;border-top:1px solid var(--line)}
-.opus-news .opus-rest .opus-photo{display:grid;grid-template-columns:minmax(0,1fr) min(44%,220px);gap:20px;align-items:start}
-.opus-news .opus-rest img{width:100%}
-.opus-news .opus-rest .btn{margin-top:8px}
-
-@media (min-width:900px) and (max-width:1099px){
-.opus-news .opus-lead img{width:calc(var(--gut) + 680px)}
+.opus-news .opus-photo{display:grid;grid-template-columns:minmax(0,1fr) min(44%,220px);gap:20px;align-items:start}
+/* Leave a long title enough width beside the photo on small phones. */
+@media (max-width:389px){
+.opus-news .opus-photo{grid-template-columns:minmax(0,1fr) 36%;gap:16px}
 }
+/* Rows 1 to 3 hold the other stories and row 4 the link. Row 4 takes up any extra height of the lead. */
 @media (min-width:1100px){
-.opus-news{--gap:clamp(40px,4.5vw,64px);display:grid;grid-template-columns:calc(var(--edge) + 680px) minmax(0,1fr) var(--edge);grid-template-rows:auto 1fr;padding-top:0}
-.opus-news h2{grid-area:1/2;margin:56px 0 24px var(--gap)}
-.opus-news .opus-lead{grid-area:1/1/3/2}
-.opus-news .opus-lead img{width:100%}
+.opus-news{--gap:clamp(40px,4.5vw,64px);padding-top:0}
+.opus-news h2{margin-bottom:24px}
+.opus-news .opus-list{display:grid;grid-template-columns:calc(var(--edge) + 680px) minmax(0,1fr) var(--edge);grid-template-rows:repeat(3,auto) 1fr}
+.opus-news article,.opus-news .btn{grid-column:2;margin-inline:var(--gap) 0}
+.opus-news .btn{grid-row:4;place-self:start}
+.opus-news .opus-lead{grid-area:1/1/5/2;margin:0;padding:0;border:0}
+.opus-news .opus-lead img{max-width:none}
 .opus-news .opus-lead .opus-copy{width:680px;margin:32px 0 0 auto}
-.opus-news .opus-rest{grid-area:2/2;margin:0 0 0 var(--gap)}
 }
 @media (hover:hover) and (pointer:fine){
 .opus-news h3 a:hover{color:var(--blue);text-decoration-color:currentColor}
@@ -569,6 +583,17 @@ html[lang='en'] .lab .lab-asks a{font-size:clamp(1.1875rem,1.04rem + .55vw,1.562
 html[lang='en'] .lab .opus-news h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.004em}
 html[lang='en'] .lab .opus-news .opus-lead h3{letter-spacing:-.012em}
 html[lang='en'] .lab .opus-news .opus-lead h3+p{font-size:1.1875rem;line-height:1.52}
+/* Hero affiliation: the lab name, then the school. The size follows the screen so that each stays
+   on one line from 360px up. Narrower phones wrap both evenly at a readable size. */
+.plaque .affiliation{margin-top:16px;font-size:clamp(.875rem,3.85vw,1.0625rem);line-height:1.45}
+.affiliation span{display:block;text-wrap:balance}
+.affiliation span:first-child{color:var(--paper)}
+@media (max-width:599px){
+.plaque .affiliation{margin-right:-12px}
+}
+@media (max-width:359px){
+.plaque .affiliation{margin-right:0;font-size:.9375rem}
+}
 @media (max-width:429px){
 html[lang='en'] .lab .plaque .btn{padding-inline:16px}
 }
@@ -577,6 +602,11 @@ html[lang='en'] .lab .plaque .btn{padding-inline:16px}
 html[lang='en'] .lab.page-about .ref span{font-size:1.0625rem}
 @media (min-width:1240px){
 html[lang='en'] .lab.page-about .head p{font-size:1.1875rem}
+}
+
+/* English Contact: three controls stack at full width on phones and sit in a row above that. */
+@media (max-width:479px){
+html[lang='en'] .place .acts{display:grid;grid-template-columns:minmax(0,1fr)}
 }
 
 /* English publications and news */

@@ -6,6 +6,18 @@ const q = (parent, selector) => parent.querySelector(selector);
 const qa = (parent, selector) => [...parent.querySelectorAll(selector)];
 const $ = s => q(document, s), menu = $('.menu');
 if (menu) {
+  // Keep keyboard order in sync with the visible controls, including after a resize.
+  const language = $('.top .lang'), nav = $('#nav');
+  const narrow = matchMedia('(max-width:899px)');
+  const placeLanguage = () => {
+    if (!language) return;
+    const focused = document.activeElement === language;
+    if (narrow.matches) menu.before(language);
+    else nav.after(language);
+    if (focused) language.focus({preventScroll: true});
+  };
+  if (narrow.matches) placeLanguage();
+  narrow.addEventListener('change', placeLanguage);
   const set = o => menu.setAttribute('aria-expanded', o);
   menu.onclick = () => set(menu.getAttribute('aria-expanded') !== 'true');
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { set(false); menu.focus(); } });
@@ -18,6 +30,20 @@ if (film) {
   b.onclick = () => film.paused ? play() : film.pause();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
   label();
+}
+
+// Home news is written newest first. In two columns the photo story is on the left, so it goes first there
+// and Tab follows the layout. The CSS places it either way. Keep 1100px in step with .opus-list in site.css.
+const lead = $('.opus-lead');
+if (lead) {
+  const list = lead.parentElement, next = lead.nextElementSibling, wide = matchMedia('(min-width:1100px)');
+  const place = () => {
+    const focused = document.activeElement;
+    list.insertBefore(lead, wide.matches ? list.firstElementChild : next);
+    if (lead.contains(focused)) focused.focus({ preventScroll: true });
+  };
+  if (wide.matches) place();
+  wide.addEventListener('change', place);
 }
 
 // One source of truth for selection, visible rows and language switching.

@@ -24,14 +24,17 @@
   {% unless lead %}{% assign lead = picked.first %}{% endunless %}
 {% endunless %}
 {% if lead %}
+{% comment %}Each story is written once, newest first, which is the order on narrow screens.
+From 1100px site.css puts the lead on the left, and site.js moves it first so Tab follows the layout.{% endcomment %}
 <section class="opus-news" aria-labelledby="opus-news-title">
   <h2 id="opus-news-title">{% if page.lang == 'en' %}Recent news{% else %}최근 소식{% endif %}</h2>
-  <article class="opus-lead">{% include news-card.html entry=lead primary='yes' %}</article>
-  <div class="opus-rest">
+  <div class="opus-list">
     {% for entry in picked %}
-      {% unless entry.url == lead.url %}
+      {% if entry.url == lead.url %}
+        <article class="opus-lead">{% include news-card.html entry=entry primary='yes' %}</article>
+      {% else %}
         <article{% if entry.preview_image %} class="opus-photo"{% endif %}>{% include news-card.html entry=entry %}</article>
-      {% endunless %}
+      {% endif %}
     {% endfor %}
     <a class="btn quiet" href="{{ news_index | relative_url }}">{% if page.lang == 'en' %}See all news{% else %}소식 전체 보기{% endif %}</a>
   </div>
