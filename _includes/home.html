@@ -1,0 +1,22 @@
+{% if page.lang == 'en' %}
+<section class="hero"><video muted="" loop="" playsinline="" preload="metadata" poster="{{ '/assets/media/building.jpg' | relative_url }}" aria-label="Silent video of a Yonsei University building"><source src="{{ '/assets/media/building.mp4' | relative_url }}" type="video/mp4"></video>
+    <button class="pause" type="button">Play video</button><div class="plaque"><h1>{{ page.description | escape }}</h1>
+
+    <div class="acts"><a class="btn inv" href="{{ '/en/about/' | relative_url }}">About the lab</a><a class="btn ghost" href="{{ '/en/publications/' | relative_url }}">View papers</a></div></div></section>
+{% else %}
+<section class="hero"><video muted="" loop="" playsinline="" preload="metadata" poster="{{ '/assets/media/building.jpg' | relative_url }}" aria-label="연세대학교 건물 영상, 소리 없음"><source src="{{ '/assets/media/building.mp4' | relative_url }}" type="video/mp4"></video>
+    <button class="pause" type="button">영상 재생</button><div class="plaque"><h1>{{ page.description | escape }}</h1>
+    <p>연세대학교 정보대학원 디지털혁신 및 기술경영 연구실, DITM Lab입니다.</p>
+    <div class="acts"><a class="btn inv" href="{{ '/about.html' | relative_url }}">연구실 소개</a><a class="btn ghost" href="{{ '/publications.html' | relative_url }}">논문 보기</a></div></div></section>
+{% endif %}
+{% assign about_url = '/about.html' %}{% if page.lang == 'en' %}{% assign about_url = '/en/about/' %}{% endif %}
+<nav class="lab-asks wrap" id="questions" aria-labelledby="lab-asks-title">
+  <h2 id="lab-asks-title">{% if page.lang == 'ko' %}우리가 묻는 세 가지{% else %}Questions we ask{% endif %}</h2>
+  <ul>
+    {% for topic in site.data.research %}
+    <li><a href="{{ about_url | relative_url }}#{{ topic.id }}"><span>{{ topic[page.lang].question | escape }}</span><svg viewBox="0 0 22 20" aria-hidden="true" focusable="false"><path d="M0 10H20M12 2l8 8-8 8"/></svg></a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% include home-news.html %}
+{% include join.html %}

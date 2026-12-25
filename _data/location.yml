@@ -1,0 +1,19 @@
+# 연락처, 구성원, 교수 소개, 공통 하단과 메일 버튼을 함께 바꿉니다.
+# 호실은 '호'와 'Room' 없이 적습니다. 우편번호의 앞자리 0을 위해 따옴표를 유지합니다.
+student_room: "B119-2"
+faculty_room: "421"
+postcode: "03722"
+phone: "02-2123-4532"
+email: "namil.kim@yonsei.ac.kr"
+ko:
+  street: "서울특별시 서대문구 연세로 50"
+  university: "연세대학교"
+  campus: "신촌캠퍼스"
+  building: "새천년관"
+en:
+  street: "50 Yonsei-ro, Seodaemun-gu, Seoul"
+  university: "Yonsei University"
+  campus: "Sinchon campus"
+  building: "New Millennium Hall"
+# 지도 검색은 한국어 학교명과 건물명을 조합합니다. 필요할 때만 직접 지정합니다.
+# map_query: "연세대학교 신촌캠퍼스 새천년관"

@@ -1,0 +1,9 @@
+{% if page.lang == 'en' %}
+<section class="join" id="join"><div class="wrap"><h2>Work with us</h2><div class="duo">
+  <div><h3>Join the lab</h3><p>Interested in the master’s or doctoral program? Send a short introduction and the topics you want to study.</p><a class="btn inv" href="mailto:{{ site.data.location.email | escape }}?subject=%5BDITM%20Lab%5D%20Joining%20the%20lab">Email about joining</a></div>
+  <div><h3>Collaborate</h3><p>Tell us the research topic and the kind of collaboration you have in mind.</p><a class="btn inv" href="mailto:{{ site.data.location.email | escape }}?subject=%5BDITM%20Lab%5D%20Research%20collaboration">Email about collaborating</a></div></div></div></section>
+{% else %}
+<section class="join" id="join"><div class="wrap"><h2>함께 연구하고 싶다면</h2><div class="duo">
+  <div><h3>연구실 참여</h3><p>석·박사과정에 관심이 있다면 간단한 자기소개와 관심 연구 주제를 보내 주세요.</p><a class="btn inv" href="mailto:{{ site.data.location.email | escape }}?subject=%5BDITM%20Lab%5D%20%EC%97%B0%EA%B5%AC%EC%8B%A4%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98">참여 문의 메일 쓰기</a></div>
+  <div><h3>공동연구</h3><p>다루고 싶은 연구 주제와 생각하는 협업 방식을 간단히 적어 주세요.</p><a class="btn inv" href="mailto:{{ site.data.location.email | escape }}?subject=%5BDITM%20Lab%5D%20%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC%20%EB%AC%B8%EC%9D%98">공동연구 메일 쓰기</a></div></div></div></section>
+{% endif %}

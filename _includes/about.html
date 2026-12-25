@@ -1,0 +1,24 @@
+<header class="head wrap"><h1>{% if page.lang == 'ko' %}연구실 소개{% else %}About the lab{% endif %}</h1><p>{{ page.description | escape }}</p></header>
+{% for topic in site.data.research %}
+  {% assign copy = topic[page.lang] %}
+  {% assign paper = site.data.publications | where: 'url', topic.url | first %}
+  <section id="{{ topic.id }}" class="band b{{ forloop.index0 }}">
+    <div class="wrap">
+      {% case topic.id %}
+      {% when 'ai' %}{% include diagram-ai.html %}
+      {% when 'platforms' %}{% include diagram-platforms.html %}
+      {% when 'innovation' %}{% include diagram-innovation.html %}
+      {% endcase %}
+      <div>
+        <h2>{{ site.data.pi.themes[forloop.index0] | escape }}</h2>
+        <p class="lead">{{ copy.question | escape }}</p>
+        <p>{{ copy.description | escape }}</p>
+        <div class="study-example">
+          <p>{{ copy.example | escape }}</p>
+          {% if paper %}<p class="ref"><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a><span>{{ paper.venue | escape }}, {{ paper.year }}</span></p>{% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endfor %}
+{% include join.html %}

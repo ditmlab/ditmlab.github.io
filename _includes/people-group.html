@@ -1,0 +1,40 @@
+{% if include.rows.size > 0 %}
+<section class="year wrap">
+  <h2>{% if page.lang == 'en' %}{{ include.en }}{% else %}{{ include.ko }}{% endif %}</h2>
+  <div>
+    {% for person in include.rows %}
+      <article class="person">
+        {% include portrait.html person=person sizes="(max-width: 599px) 80px, (min-width: 720px) and (max-width: 899px) 96px, 112px" %}
+        <div>
+          <h3>{% if page.lang == 'en' %}{{ person.name_en | default: person.name_ko | escape }}{% else %}{{ person.name_ko | default: person.name_en | escape }}{% endif %}</h3>
+          <p class="src">{{ person.role | escape }}{% if person.from %}, {{ person.from | escape }}{% endif %}</p>
+          {% if person.tags.size > 0 %}<ul class="plain">{% for tag in person.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
+          {% if person.email_id and person.email_id != '' %}<p>{{ person.email_id | escape }} [at] yonsei.ac.kr</p>{% endif %}
+          {% if person.achievements.size > 0 %}
+            <details class="more">
+              <summary>{% if page.lang == 'en' %}Research output ({{ person.achievements.size }}){% else %}연구 성과 {{ person.achievements.size }}건{% endif %}</summary>
+              <ul class="works">
+                {% for work in person.achievements %}
+                  {% assign work_title = work.title %}
+                  {% assign venue = work.journal | default: work.conference | default: work.venue %}
+                  {% assign award = work.note %}
+                  {% if page.lang == 'en' %}
+                    {% assign work_title = work.title_en | default: work_title %}
+                    {% assign venue = work.journal_en | default: work.conference_en | default: work.venue_en | default: venue %}
+                    {% assign award = work.note_en | default: award %}
+                  {% endif %}
+                  <li>
+                    <strong>{% if work.url %}<a href="{{ work.url | escape }}">{{ work_title | escape }}</a>{% else %}{{ work_title | escape }}{% endif %}</strong>
+                    <span>{% if venue %}{{ venue | escape }}, {% endif %}{% if work.indexes.size > 0 %}{{ work.indexes | join: ', ' | escape }}, {% endif %}{{ work.year }}</span>
+                    {% if award %}<span>{{ award | escape }}</span>{% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

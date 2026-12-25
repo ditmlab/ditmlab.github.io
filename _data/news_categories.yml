@@ -1,0 +1,34 @@
+# group: 홈의 최근 소식을 고르는 기준 (research, life)
+# filter: 소식 목록의 탭 (results 연구 성과, people 구성원, life 연구실 생활)
+# 주소는 ?category=results 같은 탭과 ?category=award 같은 세부 분류를 함께 씁니다.
+# 새 분류의 이름으로 results와 life는 쓰지 마세요.
+people:
+  ko: 구성원
+  en: People
+  group: life
+  filter: people
+event:
+  ko: 행사
+  en: Lab event
+  group: life
+  filter: life
+award:
+  ko: 수상
+  en: Award
+  group: research
+  filter: results
+grant:
+  ko: 연구비
+  en: Research grant
+  group: research
+  filter: results
+notice:
+  ko: 공지
+  en: Announcement
+  group: life
+  filter: life
+research:
+  ko: 연구
+  en: Research
+  group: research
+  filter: results

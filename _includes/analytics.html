@@ -1,13 +1,32 @@
-{% if jekyll.environment == 'production' and site.google_analytics != nil and site.google_analytics != '' %}
-<!-- Google tag (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics | escape }}"></script>
+{%- assign ga4_id = site.google_analytics | default: "" | strip -%}
+{%- assign ga4_prefix = ga4_id | slice: 0, 2 -%}
+{%- assign ga4_host = site.url | default: "" | split: "//" | last | split: "/" | first | split: ":" | first -%}
+{%- if jekyll.environment == "production" and ga4_prefix == "G-" and ga4_host != "" -%}
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', {{ site.google_analytics | jsonify }}, {
+(function (w, d) {
+  var id = {{ ga4_id | jsonify }};
+  var host = {{ ga4_host | jsonify }};
+
+  // A production build opened on localhost or a preview host sends nothing.
+  if (w.location.hostname !== host || w.location.protocol !== "https:") return;
+
+  // Stop if this include or another Google tag is already on the page.
+  if (w.__siteGa4Loaded) return;
+  if (d.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+  w.__siteGa4Loaded = true;
+
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+  w.gtag('js', new Date());
+  w.gtag('config', id, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+
+  var s = d.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  d.head.appendChild(s);
+})(window, document);
 </script>
-{% endif %}
+{%- endif -%}

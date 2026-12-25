@@ -1,0 +1,9 @@
+#!/bin/sh
+# Inspect the exact branch tips being pushed, including when the working tree is dirty.
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+if [ -x .venv/bin/python ]; then
+  exec .venv/bin/python _tools/prepush.py
+fi
+exec python3 _tools/prepush.py

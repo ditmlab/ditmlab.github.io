@@ -1,15 +1,16 @@
+# 원본을 assets/media/에 넣고 제목 두 개, 날짜, 경로만 적습니다. 크기와 썸네일은 자동으로 계산합니다.
 - title: "김남일 교수님 생신 축하"
   title_en: "Celebrating Professor Namil Kim’s Birthday"
   date: "2026-08-25"
-  image: "/assets/img/260825_celebration_1.jpg"
+  image: "/assets/media/260825_celebration_1.jpg"
 
 - title: "2026 춘계통합학술대회 우수논문상 수상"
-  title_en: "Outstanding Paper Award at the 2026 Joint Spring Conference"
+  title_en: "Outstanding Paper Award at the 2026 Spring Joint Conference"
   date: "2026-06-05"
-  image: "/assets/img/20260605_award_1.jpeg"
+  image: "/assets/media/20260605_award_1.jpeg"
 
 - title: "정보대학원 25주년 기념행사 2부"
   title_en: "Graduate School of Information 25th Anniversary Celebration — Part 2"
   date: "2025-12-04"
-  image: "/assets/img/gallery/gsi_25th_1.jpeg"
+  image: "/assets/media/gsi_25th_1.jpeg"
   caption: "정보대학원 25주년 기념행사 2부"

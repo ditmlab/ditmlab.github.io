@@ -1,47 +1,28 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: 'ko' }}">
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
 <head>
-  <meta charset="UTF-8" />
-  {% include analytics.html %}
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if page.title and page.title != site.title %}{{ page.title }} | {% endif %}{{ site.title }}{% if page.lang == 'en' %} · Digital Innovation and Technology Management Lab{% else %} · 디지털혁신 및 기술경영 연구실{% endif %}</title>
-  {% if page.description %}<meta name="description" content="{{ page.description }}" />{% endif %}
-  {% assign _noindex = site.noindex %}
-  {% if page.noindex == true %}{% assign _noindex = true %}{% endif %}
-  {% if page.noindex == false %}{% assign _noindex = false %}{% endif %}
-  {% if _noindex %}
-  <meta name="robots" content="noindex,nofollow,noarchive" />
-  <meta name="googlebot" content="noindex,nofollow,noarchive,noimageindex" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }} | {% if page.lang == 'en' %}Yonsei University{% else %}연세대학교{% endif %}</title>
+  {% assign description = page.description -%}
+  {%- if page.section == 'contact' -%}
+    {%- assign description = site.data.location[page.lang].intro -%}
+  {%- endif -%}
+  {%- if description %}<meta name="description" content="{{ description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  {% if page.alternate %}
+  <link rel="alternate" hreflang="{{ page.lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{% if page.lang == 'ko' %}en{% else %}ko{% endif %}" href="{{ page.alternate | absolute_url }}">
   {% endif %}
-  <meta name="theme-color" content="#003876" />
-
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/base.css?v={{ site.time | date: '%s' }}" />
-  <link rel="stylesheet" href="/assets/css/hero-home.css?v={{ site.time | date: '%s' }}" />
-  <link rel="stylesheet" href="/assets/css/components.css?v={{ site.time | date: '%s' }}" />
-  <link rel="stylesheet" href="/assets/css/pages.css?v={{ site.time | date: '%s' }}" />
-  <link rel="stylesheet" href="/assets/css/editorial.css?v={{ site.time | date: '%s' }}" />
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {% include analytics.html %}
 </head>
-{% assign _is_home = false %}
-{% if page.url == '/' or page.url == '/index.html' or page.url == '/en/' %}{% assign _is_home = true %}{% endif %}
-<body class="{% if _is_home %}is-home{% else %}is-subpage{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
-  <a class="skip-link" href="#main">{% if page.lang == 'en' %}Skip to content{% else %}본문으로 바로가기{% endif %}</a>
-
+<body class="lab page-{{ page.section }}">
+  <a class="skip" href="#main">{% if page.lang == 'ko' %}본문으로 건너뛰기{% else %}Skip to content{% endif %}</a>
   {% include header.html %}
-
-  <main id="main" role="main">
-    {{ content }}
-  </main>
-
+  <main id="main" tabindex="-1">{{ content }}</main>
   {% include footer.html %}
-
-  <script src="/assets/js/main.js?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

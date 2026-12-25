@@ -1,3 +1,14 @@
 _site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
 .DS_Store
 .gemini/
+.claude/
+.ruby-lsp/
+
+.venv/
+__pycache__/
+*.pyc
+.build-*/

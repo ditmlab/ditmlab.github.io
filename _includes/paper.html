@@ -1,0 +1,25 @@
+{% comment %}Called from papers.html, which provides news_posts for the related story.{% endcomment %}
+{% assign pub = include.entry %}
+{% assign heading = include.heading %}
+{% assign title_lang = pub.title_lang | default: 'en' %}
+{% assign source_lang = pub.lang | default: 'en' %}
+{% assign venue_lang = source_lang %}
+{% assign paper_title = pub.title %}
+{% assign paper_authors = pub.authors %}
+{% assign paper_venue = pub.venue %}
+{% if page.lang == 'en' %}
+  {% if pub.title_en %}{% assign paper_title = pub.title_en %}{% assign title_lang = 'en' %}{% endif %}
+  {% if pub.authors_en %}{% assign paper_authors = pub.authors_en %}{% assign source_lang = 'en' %}{% endif %}
+  {% if pub.venue_en %}{% assign paper_venue = pub.venue_en %}{% assign venue_lang = 'en' %}{% endif %}
+{% endif %}
+{% assign story = nil %}
+{% if pub.related_news %}
+  {% if page.lang == 'en' %}{% assign story = news_posts | where: 'alternate', pub.related_news | first %}
+  {% else %}{% assign story = news_posts | where: 'url', pub.related_news | first %}{% endif %}
+{% endif %}
+<article class="pub" data-top="{% if pub.featured %}1{% else %}0{% endif %}" data-student="{% if pub.student_involved %}1{% else %}0{% endif %}">
+  <{{ heading }}{% if title_lang != page.lang %} lang="{{ title_lang }}"{% endif %}>{% if pub.url %}<a href="{{ pub.url | escape }}">{{ paper_title | escape }}</a>{% else %}{{ paper_title | escape }}{% endif %}</{{ heading }}>
+  <p class="authors"{% if source_lang != page.lang %} lang="{{ source_lang }}"{% endif %}>{{ paper_authors | escape }}</p>
+  <p class="journal"><span class="source"><em lang="{{ venue_lang }}">{{ paper_venue | escape }}</em>{% if pub.note %} ({{ pub.note | escape }}){% endif %}</span>{% if pub.featured and page.section != 'professor' %} <span class="mark selected" data-mark="top">{% if page.lang == 'en' %}Selected{% else %}대표 논문{% endif %}</span>{% endif %}{% if pub.student_involved %} <span class="mark" data-mark="student">{% if page.lang == 'en' %}Student co-author{% else %}학생 참여{% endif %}</span>{% endif %}</p>
+  {% if story %}<p class="related">{% if page.lang == 'en' %}Related news{% else %}관련 소식{% endif %} <a href="{{ story.url | relative_url }}">{{ story.home_title | default: story.title | escape }}</a></p>{% endif %}
+</article>

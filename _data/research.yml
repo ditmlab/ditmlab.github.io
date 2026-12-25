@@ -1,0 +1,42 @@
+- id: ai
+  url: https://doi.org/10.1002/smj.3694
+  ko:
+    art: 바둑판 위의 돌과 점선으로 표시한 다음 수
+    question: AI와 함께 일하면 사람의 판단과 업무는 어떻게 달라질까?
+    description: 사람들이 AI로부터 무엇을 배우고, 배운 것을 실제 판단에 어떻게 활용하는지 연구합니다. AI를 쓰면서 사람들이 던지는 질문이나 만들어 내는 콘텐츠가 어떻게 달라지는지도 살펴봅니다.
+    example: 프로 바둑 기사들이 둔 749,190수를 분석해 보니, 바둑 AI가 공개된 뒤 기사들은 더 나은 수를 두었습니다. 특히 불확실성이 큰 대국 초반에 변화가 뚜렷했습니다.
+  en:
+    art: Stones on a Go board, with a possible next move in dashes
+    question: How does working with AI change the way people decide and work?
+    description: We study what people learn from AI and how they use it to make decisions. We also examine how AI changes the questions people
+      ask online and the content they create.
+    example: In professional Go, an analysis of 749,190 moves showed that players made better moves after the release of an AI program. The
+      gains were especially pronounced early in the game, when uncertainty is high.
+- id: platforms
+  url: https://doi.org/10.1002/sej.1538
+  ko:
+    art: 중심 플랫폼에 일부 지역만 연결된 그림
+    question: 디지털 플랫폼은 시장과 창업 기회를 어떻게 바꿀까?
+    description: 온라인 장터와 소셜커머스가 상품을 사고파는 방식을 어떻게 바꾸는지 살펴봅니다. 플랫폼이 시장 진입의 문턱을 낮추는지, 새로 생긴 기회가 누구에게 돌아가는지도 연구합니다.
+    example: 미국에서는 온라인 생활정보 사이트 크레이그리스트(Craigslist)가 서비스를 시작한 지역에서 창업이 늘었습니다. 증가 폭은 소득이 낮은 지역에서 더 컸습니다.
+  en:
+    art: A central platform linked to some places and not yet to others
+    question: How do digital platforms change markets and entrepreneurial opportunities?
+    description: We examine how online marketplaces and social commerce change the way people buy and sell. We also ask whether platforms make
+      it easier to enter a market and who benefits when they do.
+    example: In the United States, more people started businesses in areas where Craigslist, an online classifieds site, began operating. The
+      increase was greater in lower-income areas.
+- id: innovation
+  url: https://doi.org/10.1016/j.respol.2024.105057
+  ko:
+    art: 나란히 가던 선들이 한 시점 이후 갈라지는 그림
+    question: 기술과 제도는 기업의 전략과 국가의 혁신에 어떤 영향을 줄까?
+    description: 기업이 기술 경쟁에서 어떤 파트너와 제휴하는지, 후발 기업은 어떻게 선발 기업을 따라잡는지 연구합니다. 특허 보호와 정보 접근에 관한 제도가 혁신에 미치는 영향도 살펴봅니다.
+    example: 여러 나라의 자료를 비교했을 때, 민주주의와 혁신의 관계는 시장 친화적 제도보다 정보가 자유롭게 오가는 환경을 통해 더 잘 설명됐습니다. 정보가 얼마나 자유롭게 흐르는지는 언론자유지수로 측정했습니다.
+  en:
+    art: Parallel lines that spread apart after a single moment
+    question: How do technology and institutions shape firm strategy and national innovation?
+    description: We study how firms choose partners in technology markets and how late entrants catch up with industry leaders. We also examine
+      how patent protection and access to information shape innovation.
+    example: A cross-country study found stronger evidence linking democracy to innovation through the free flow of information than through
+      pro-market institutions. The study used the World Press Freedom Index to measure how freely information circulated.

@@ -1,0 +1,12 @@
+{%- assign older = nil -%}
+{%- assign newer = nil -%}
+{%- for item in include.entries -%}
+  {%- if item.url == page.url -%}
+    {%- assign older = include.entries[forloop.index] -%}
+    {%- break -%}
+  {%- endif -%}
+  {%- assign newer = item -%}
+{%- endfor -%}
+{% if older %}<a href="{{ older.url | relative_url }}"><span>{% if page.lang == 'en' %}Older{% else %}이전 소식{% endif %}</span><strong>{{ older.home_title | default: older.title | escape }}</strong></a>{% else %}<span></span>{% endif %}
+<a href="{{ news_index | relative_url }}">{% if page.lang == 'en' %}{% if include.filtered %}Back to news{% else %}All news{% endif %}{% else %}소식 목록{% endif %}</a>
+{% if newer %}<a href="{{ newer.url | relative_url }}"><span>{% if page.lang == 'en' %}Newer{% else %}다음 소식{% endif %}</span><strong>{{ newer.home_title | default: newer.title | escape }}</strong></a>{% else %}<span></span>{% endif %}

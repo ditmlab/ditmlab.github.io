@@ -1,0 +1,13 @@
+{%- comment -%}
+Shared filter for publications and news. Comma-separated keys, labels and counts, in the same order.
+The first key is always "all". param is the name used in the address, e.g. ?list=top or ?category=life.
+{%- endcomment -%}
+{%- assign tab_keys = include.keys | split: ',' -%}
+{%- assign tab_labels = include.labels | split: ',' -%}
+{%- assign tab_counts = include.counts | split: ',' -%}
+<div class="filter" role="group" aria-label="{{ include.label | escape }}" data-param="{{ include.param }}">
+  {% for key in tab_keys %}
+    {% assign tab_count = tab_counts[forloop.index0] %}
+    {% if forloop.first or tab_count != '0' %}<button type="button" data-kind="{{ key }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ tab_labels[forloop.index0] | escape }} <span>{{ tab_count }}</span></button>{% endif %}
+  {% endfor %}
+</div>

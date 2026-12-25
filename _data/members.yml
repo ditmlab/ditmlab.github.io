@@ -1,3 +1,4 @@
+# 논문·학회 성과는 publications.yml 또는 student_works.yml의 students에 아래 id를 적으면 자동으로 연결됩니다.
 current:
   phd:
     - id: "sim-haewon"
@@ -5,86 +6,42 @@ current:
       name_ko: "심해원"
       name_en: "Haewon Sim"
       role: "PhD Student"
-      photo: "/assets/img/haewon_profile.jpeg"
+      photo: "/assets/media/haewon_profile.jpeg"
       tags:
         - "AI & Human Decision-Making"
         - "Human-AI Collaboration"
         - "Agentic AI"
-      achievements:
-        - year: 2025
-          type: "Paper"
-          title: "생성형 AI 도입 이후 Q&A 플랫폼 사용자 질문 행태 변화 : 도구적(Utilitarian) 키워드 중심으로"
-          title_en: "The Impact of Generative AI on User Behavior in Q&A Platforms : A Focus on Utilitarian Information Seeking"
-          journal: "경영정보학연구"
-          journal_en: "Information Systems Review"
-          indexes: ["KCI"]
-          note: "(주)영립원소프트랩 최우수 논문상 수상"
-          note_en: "Younglimwon Soft Lab Best Paper Award"
-          url: "https://dx.doi.org/10.14329/isr.2025.27.4.443"
-        - year: 2026
-          type: "Paper"
-          title: "플랫폼 AI 공개 정책 이후 콘텐츠 공급과 채널 활동 변화 : 유튜브 AI 커버 시장을 중심으로"
-          title_en: "Content Supply and Channel Activity Following an AI Disclosure Policy: Evidence from the YouTube AI Cover Market"
-          journal: "한국콘텐츠학회 논문지"
-          journal_en: "The Journal of the Korea Contents Association"
-          indexes: ["KCI"]
-          url: "https://doi.org/10.5392/JKCA.2026.26.08.703"
-        - year: 2026
-          type: "Conference Paper"
-          title: "플랫폼 AI 공개 정책이 콘텐츠 공급 집중도에 미치는 영향: AI 커버 시장을 중심으로"
-          title_en: "The Impact of Platform AI Disclosure Policies on Content Supply Concentration: Evidence from the AI Cover Market"
-          venue: "2026년 경영정보관련 춘계통합학술대회"
-          venue_en: "2026 Spring Joint Conference on Management Information Systems"
-          note: "우수논문상"
-          note_en: "Outstanding Paper Award"
-    
+
     - id: "go-seunggyu"
       email_id: "ksg"
       name_ko: "고승규"
       name_en: "Seunggyu Go"
       role: "PhD Student"
-      photo: "/assets/img/seunggyu_profile.jpg"
+      photo: "/assets/media/seunggyu_profile.jpg"
       tags:
         - "AI Transformation"
         - "AI for Business Management"
         - "Human-AI Interaction"
         - "Agentic AI"
-        
+
   ms:
     - id: "kim-soobin"
       email_id: "soo"
       name_ko: "김수빈"
       name_en: "Soobin Kim"
       role: "MS Student"
-      photo: "/assets/img/soobin_profile.jpeg"
+      photo: "/assets/media/soobin_profile.jpeg"
       tags:
         - "AI Management"
         - "Digital Business"
         - "Customer Behavior"
-      achievements:
-        - year: 2026
-          type: "Paper"
-          title: "플랫폼 AI 공개 정책 이후 콘텐츠 공급과 채널 활동 변화 : 유튜브 AI 커버 시장을 중심으로"
-          title_en: "Content Supply and Channel Activity Following an AI Disclosure Policy: Evidence from the YouTube AI Cover Market"
-          journal: "한국콘텐츠학회 논문지"
-          journal_en: "The Journal of the Korea Contents Association"
-          indexes: ["KCI"]
-          url: "https://doi.org/10.5392/JKCA.2026.26.08.703"
-        - year: 2026
-          type: "Conference Paper"
-          title: "플랫폼 AI 공개 정책이 콘텐츠 공급 집중도에 미치는 영향: AI 커버 시장을 중심으로"
-          title_en: "The Impact of Platform AI Disclosure Policies on Content Supply Concentration: Evidence from the AI Cover Market"
-          venue: "2026년 경영정보관련 춘계통합학술대회"
-          venue_en: "2026 Spring Joint Conference on Management Information Systems"
-          note: "우수논문상"
-          note_en: "Outstanding Paper Award"
 
     - id: "park-juwon"
       email_id: "gabrielpark0701"
       name_ko: "박주원"
       name_en: "Juwon Park"
       role: "MS Student"
-      photo: "/assets/img/avatar-placeholder.svg"
+      photo: "/assets/media/avatar-placeholder.svg"
       tags:
         - "Agentic AI & Automation"
         - "Human-AI Collaboration"
@@ -95,7 +52,7 @@ current:
       name_ko: "오예나"
       name_en: "Yena Oh"
       role: "MS Student"
-      photo: "/assets/img/yena_profile.jpeg"
+      photo: "/assets/media/yena_profile.jpeg"
       tags:
         - "AI & Digital Transformation"
         - "Digital Business Strategy"
@@ -108,43 +65,34 @@ current:
       name_ko: "김연우"
       name_en: "Yeonwoo Kim"
       role: "MS Student"
-      photo: "/assets/img/yeonwoo_profile.jpg"
+      photo: "/assets/media/yeonwoo_profile.jpg"
       tags:
         - "AI & Digital Transformation"
         - "AI & Human Decision-Making"
         - "Agentic AI & Human-AI Collaboration"
         - "Enterprise AI & Business Process Innovation"
 
-        
+
   visiting:
     - id: "wang-zhengfu"
-      # 표시용 이메일 ID (예: abc123). 비워두면 id 값을 사용합니다.
+      # email_id를 지정하지 않으면 이메일을 표시하지 않습니다.
       name_ko: "Zhengfu Wang"
       name_en: "Zhengfu Wang"
       from: "Harbin Institute of Technology"
       role: "Visiting PhD Student"
-      photo: "/assets/img/zhengfu_profile.jpeg"
+      photo: "/assets/media/zhengfu_profile.jpeg"
       tags:
       - "Strategy and Innovation"
 
 
-alumni: 
+alumni:
     - id: "lee-haram"
-      # 표시용 이메일 ID (예: abc123). 비워두면 id 값을 사용합니다.
+      # email_id를 지정하지 않으면 이메일을 표시하지 않습니다.
       email_id: "haram"
       name_ko: "이하람"
       name_en: "Haram Lee"
       role: "MS Student"
-      photo: "/assets/img/avatar-placeholder.svg"
+      photo: "/assets/media/avatar-placeholder.svg"
       tags:
         - "Human–AI Interaction"
         - "Trust and Reliance on AI Systems"
-      achievements:
-        - year: 2025
-          type: "Paper"
-          title: "AI 에이전트 서비스 개편에 따른 사용자 인식 변화: 감성 및 토픽 기반 시계열 영향 분석"
-          title_en: "User Perception Changes Following AI Agent Service Reorganization: A Time-Series Impact Analysis Based on Sentiment and Topic"
-          journal: "인터넷전자상거래연구"
-          journal_en: "Journal of Internet Electronic Commerce Research"
-          indexes: ["KCI"]
-          url: "https://doi.org/10.37272/JIECR.2025.8.25.4.79"

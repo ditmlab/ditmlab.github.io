@@ -1,0 +1,38 @@
+{% assign pi = site.data.pi %}
+{% if page.lang == 'en' %}
+  <p class="wrap back"><a href="{{ '/en/members/' | relative_url }}#namil-kim">Back to people</a></p>
+  <header class="head wrap"><h1>{{ pi.name_en | escape }}</h1><p>{{ pi.bio_en | escape }}</p></header>
+{% else %}
+  <p class="wrap back"><a href="{{ '/members.html' | relative_url }}#namil-kim">구성원 목록으로 돌아가기</a></p>
+  <header class="head wrap"><h1>{{ pi.name_ko | escape }} 교수</h1><p>{{ pi.bio | escape }}</p></header>
+{% endif %}
+{% include pi.html %}
+<section class="year wrap">
+  <h2>{% if page.lang == 'en' %}Appointments{% else %}이력{% endif %}</h2>
+  <div>
+    {% for job in pi.appointments %}
+      <div class="job">
+        {% if page.lang == 'en' %}
+          <strong>{{ job.role_en | escape }}</strong><span>{{ job.start }} – {{ job.end | default: 'present' }}</span>
+        {% else %}
+          <strong>{{ job.role | escape }}</strong><span>{{ job.start }} - {{ job.end | default: '현재' }}</span>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% assign selected = site.data.publications | where: "featured", true %}
+{% if selected.size > 0 %}
+  <section class="papers" aria-labelledby="papers-title">
+    <div class="wrap papers-head">
+      <h2 id="papers-title">{% if page.lang == 'en' %}Selected publications{% else %}대표 논문{% endif %}</h2>
+      {% assign selected_authors = selected | map: 'authors' | join: ' ' %}
+      {% if selected_authors contains '*' %}<span class="corresp">{% if page.lang == 'en' %}* Corresponding author{% else %}* 교신저자{% endif %}</span>{% endif %}
+    </div>
+    {% include papers.html items=selected year_heading="h3" paper_heading="h4" %}
+    <p class="wrap papers-more">
+      {% if page.lang == 'en' %}<a class="btn quiet" href="{{ '/en/publications/' | relative_url }}">All publications</a>
+      {% else %}<a class="btn quiet" href="{{ '/publications.html' | relative_url }}">논문 전체 보기</a>{% endif %}
+    </p>
+  </section>
+{% endif %}

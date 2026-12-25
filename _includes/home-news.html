@@ -1,0 +1,39 @@
+{% include news-list.html %}
+{% comment %}Use the latest two research and two lab stories. Prefer a research photo as the lead.{% endcomment %}
+{% assign picked = '' | split: ',' %}
+{% assign research_count = 0 %}
+{% assign life_count = 0 %}
+{% assign lead = nil %}
+{% for entry in news_posts %}
+  {% assign category = site.data.news_categories[entry.news_category] %}
+  {% if category.group == 'research' %}
+    {% if research_count == 2 %}{% continue %}{% endif %}
+    {% assign research_count = research_count | plus: 1 %}
+    {% if entry.preview_image and lead == nil %}{% assign lead = entry %}{% endif %}
+  {% else %}
+    {% if life_count == 2 %}{% continue %}{% endif %}
+    {% assign life_count = life_count | plus: 1 %}
+  {% endif %}
+  {% assign picked = picked | push: entry %}
+  {% if picked.size == 4 %}{% break %}{% endif %}
+{% endfor %}
+{% unless lead %}
+  {% for entry in picked %}
+    {% if entry.preview_image %}{% assign lead = entry %}{% break %}{% endif %}
+  {% endfor %}
+  {% unless lead %}{% assign lead = picked.first %}{% endunless %}
+{% endunless %}
+{% if lead %}
+<section class="opus-news" aria-labelledby="opus-news-title">
+  <h2 id="opus-news-title">{% if page.lang == 'en' %}Recent news{% else %}최근 소식{% endif %}</h2>
+  <article class="opus-lead">{% include news-card.html entry=lead primary='yes' %}</article>
+  <div class="opus-rest">
+    {% for entry in picked %}
+      {% unless entry.url == lead.url %}
+        <article{% if entry.preview_image %} class="opus-photo"{% endif %}>{% include news-card.html entry=entry %}</article>
+      {% endunless %}
+    {% endfor %}
+    <a class="btn quiet" href="{{ news_index | relative_url }}">{% if page.lang == 'en' %}See all news{% else %}소식 전체 보기{% endif %}</a>
+  </div>
+</section>
+{% endif %}

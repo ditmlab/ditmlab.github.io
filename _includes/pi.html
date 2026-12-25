@@ -1,0 +1,36 @@
+{% assign pi = site.data.pi %}
+{% assign professor_page = '/professor.html' %}
+{% if page.lang == 'en' %}{% assign professor_page = '/en/professor/' %}{% endif %}
+<section class="pi wrap{% if include.brief %} pi-brief{% endif %}"{% if include.brief %} id="namil-kim"{% endif %}>
+  {% capture pi_alt %}{% if page.lang == 'en' %}Professor {{ pi.name_en }}{% else %}{{ pi.name_ko }} 교수{% endif %}{% endcapture %}
+  {% if include.brief %}{% assign pi_sizes = '(max-width: 719px) 112px, (max-width: 899px) 232px, 272px' %}
+  {% else %}{% assign pi_sizes = '(max-width: 899px) 200px, (max-width: 1279px) 31vw, 376px' %}{% endif %}
+  {% include portrait.html person=pi alt=pi_alt sizes=pi_sizes %}
+  <div>
+    {% if include.brief %}
+      <div class="pi-title">
+        {% if page.lang == 'en' %}
+          <h2>{{ pi.name_en | escape }}</h2><a href="{{ professor_page | relative_url }}">More about {{ pi.name_en | escape }}</a>
+        {% else %}
+          <h2>{{ pi.name_ko | escape }} 교수</h2><a href="{{ professor_page | relative_url }}">{{ pi.name_ko | escape }} 교수 소개</a>
+        {% endif %}
+      </div>
+    {% endif %}
+    <dl class="facts">
+      <div><dt>{% if page.lang == 'en' %}Research{% else %}연구 분야{% endif %}</dt><dd>{% for area in pi.themes %}{{ area | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+      {% unless include.brief %}
+        {% if pi.methods.size > 0 %}
+          <div><dt>{% if page.lang == 'en' %}Methods{% else %}연구 방법{% endif %}</dt><dd>{% for method in pi.methods %}{{ method | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+        {% endif %}
+      {% endunless %}
+      <div>{% if page.lang == 'en' %}<dt>Office</dt><dd>Room {{ site.data.location.faculty_room | escape }}, {{ site.data.location.en.building | escape }}</dd>{% else %}<dt>연구실</dt><dd>{{ site.data.location.ko.building | escape }} {{ site.data.location.faculty_room | escape }}호</dd>{% endif %}</div>
+      <div><dt>{% if page.lang == 'en' %}Email{% else %}이메일{% endif %}</dt><dd><a href="mailto:{{ site.data.location.email | escape }}">{% if include.brief %}{{ site.data.location.email | replace: '@', ' [at] ' | escape }}{% else %}{{ site.data.location.email | escape }}{% endif %}</a></dd></div>
+      {% unless include.brief %}
+        <div><dt>{% if page.lang == 'en' %}More{% else %}더 보기{% endif %}</dt><dd><a href="{{ site.personal_url | escape }}">{% if page.lang == 'en' %}Personal website{% else %}개인 홈페이지(영문){% endif %}</a>{% if pi.gsi_profile %}<br><a href="{{ pi.gsi_profile | escape }}">{% if page.lang == 'en' %}Graduate School profile{% else %}정보대학원 공식 프로필{% endif %}</a>{% endif %}</dd></div>
+      {% endunless %}
+    </dl>
+    {% if include.brief %}
+      <p class="pi-links"><a href="{{ site.personal_url | escape }}">{% if page.lang == 'en' %}Personal website{% else %}개인 홈페이지{% endif %}</a>{% if pi.gsi_profile %}<a href="{{ pi.gsi_profile | escape }}">{% if page.lang == 'en' %}Graduate School of Information profile{% else %}정보대학원 공식 프로필{% endif %}</a>{% endif %}</p>
+    {% endif %}
+  </div>
+</section>

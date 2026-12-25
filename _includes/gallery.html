@@ -1,0 +1,22 @@
+<header class="head wrap">
+  {% if page.lang == 'en' %}
+  <h1>Gallery</h1><p>Moments from the lab and the Graduate School of Information.</p>
+  {% else %}
+  <h1>사진첩</h1><p>연구실과 정보대학원에서 함께한 순간입니다.</p>
+  {% endif %}
+</header>
+{% assign photos = site.data.gallery | sort: "date" | reverse %}
+<div class="photos wrap">
+  {% for photo in photos %}
+    {% assign caption = photo.title %}
+    {% if page.lang == 'en' %}{% assign caption = photo.title_en | default: photo.title %}{% endif %}
+    {% assign column = forloop.index0 | modulo: 3 %}
+    {% if column == 0 %}<div class="photo-row">{% endif %}
+    <a href="{{ photo.image | relative_url | escape }}"{% if photo.width and photo.height %} style="--w:{{ photo.width }};--h:{{ photo.height }}"{% endif %} data-zoom>
+      <img src="{{ photo.image | relative_url | escape }}"{% if photo.thumb and photo.thumb_width < photo.width %} srcset="{{ photo.thumb | prepend: '/assets/thumbs/' | relative_url | escape }} {{ photo.thumb_width }}w, {{ photo.image | relative_url | escape }} {{ photo.width }}w" sizes="(max-width: 740px) 92vw, (max-width: 900px) 45vw, 400px"{% endif %} alt="{{ caption | escape }}"{% if photo.width and photo.height %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %}{% if forloop.index > 3 %} loading="lazy"{% endif %} decoding="async">
+      <strong>{{ caption | escape }}</strong>
+      <time datetime="{{ photo.date | date: '%Y-%m-%d' }}">{% if page.lang == 'en' %}{{ photo.date | date: '%B %-d, %Y' }}{% else %}{{ photo.date | date: '%Y년 %-m월 %-d일' }}{% endif %}</time>
+    </a>
+    {% if column == 2 or forloop.last %}</div>{% endif %}
+  {% endfor %}
+</div>

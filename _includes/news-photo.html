@@ -1,0 +1,3 @@
+{%- assign image_url = include.file | prepend: '/assets/media/' | relative_url -%}
+{%- assign shot = site.data.post_media[include.file] -%}
+<figure class="post-photo"{% if shot %} style="--w:{{ shot.width }};--h:{{ shot.height }}"{% endif %}><a href="{{ image_url | escape }}" data-zoom=""><img src="{{ image_url | escape }}"{% if shot and shot.thumb_width < shot.width %} srcset="{{ shot.thumb | prepend: '/assets/thumbs/' | relative_url | escape }} {{ shot.thumb_width }}w, {{ image_url | escape }} {{ shot.width }}w" sizes="(max-width: 740px) 92vw, 900px"{% endif %} alt="{{ include.alt | escape }}"{% if shot %} width="{{ shot.width }}" height="{{ shot.height }}"{% endif %}></a></figure>

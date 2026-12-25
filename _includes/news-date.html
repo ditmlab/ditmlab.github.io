@@ -1,0 +1,1 @@
+<time datetime="{{ include.date | date: '%Y-%m-%d' }}">{% if page.lang == 'en' %}{{ include.date | date: "%B %-d, %Y" }}{% else %}{{ include.date | date: "%Y년 %-m월 %-d일" }}{% endif %}</time>

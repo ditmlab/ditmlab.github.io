@@ -1,0 +1,13 @@
+{% assign story = include.entry %}
+{% assign topic = site.data.news_categories[story.news_category] %}
+{% assign headline = story.home_title | default: story.title %}
+{% capture picture %}{% if story.preview_image %}
+  <img src="{{ story.preview_image | prepend: '/assets/media/' | relative_url }}"{% if story.preview_thumb and story.preview_thumb_width < story.preview_image_width %} srcset="{{ story.preview_thumb | prepend: '/assets/thumbs/' | relative_url }} {{ story.preview_thumb_width | default: 540 }}w, {{ story.preview_image | prepend: '/assets/media/' | relative_url }} {{ story.preview_image_width | default: 1080 }}w" sizes="{% if include.primary %}(max-width: 740px) 92vw, 510px{% else %}140px{% endif %}"{% endif %} alt="{{ story.preview_image_alt | default: headline | escape }}"{% if story.preview_image_width and story.preview_image_height %} width="{{ story.preview_image_width }}" height="{{ story.preview_image_height }}"{% endif %} loading="lazy" decoding="async">
+{% endif %}{% endcapture %}
+{% if include.primary %}{{ picture }}{% endif %}
+<div class="opus-copy">
+  <p class="opus-meta">{% include news-date.html date=story.date %}<span>{{ topic[page.lang] | escape }}</span></p>
+  <h3><a href="{{ story.url | relative_url }}">{{ headline | escape }}</a></h3>
+  {% if story.summary %}<p>{{ story.summary | escape }}</p>{% endif %}
+</div>
+{% unless include.primary %}{{ picture }}{% endunless %}

@@ -1,0 +1,13 @@
+# 논문 목록에 없는 학회 발표 등은 이곳에 한 번만 적습니다.
+# 같은 성과에 참여한 모든 학생의 id를 students에 함께 적습니다.
+- students:
+  - sim-haewon
+  - kim-soobin
+  year: 2026
+  type: Conference Paper
+  title: '플랫폼 AI 공개 정책이 콘텐츠 공급 집중도에 미치는 영향: AI 커버 시장을 중심으로'
+  title_en: 'The Impact of Platform AI Disclosure Policies on Content Supply Concentration: Evidence from the AI Cover Market'
+  venue: 2026년 경영정보관련 춘계통합학술대회
+  venue_en: 2026 Spring Joint Conference on Management Information Systems
+  award: 우수논문상
+  award_en: Outstanding Paper Award

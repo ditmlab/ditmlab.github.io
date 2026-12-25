@@ -1,0 +1,48 @@
+{% include news-list.html %}
+<header class="head wrap">
+  {% if page.lang == 'en' %}<h1>News</h1><p>Research milestones and life in the lab.</p>
+  {% else %}<h1>소식</h1><p>연구 성과와 연구실의 일상을 전합니다.</p>{% endif %}
+</header>
+{% assign results_count = 0 %}
+{% assign people_count = 0 %}
+{% assign life_count = 0 %}
+{% for entry in news_posts %}
+  {% assign category = site.data.news_categories[entry.news_category] %}
+  {% case category.filter %}
+  {% when 'results' %}{% assign results_count = results_count | plus: 1 %}
+  {% when 'people' %}{% assign people_count = people_count | plus: 1 %}
+  {% when 'life' %}{% assign life_count = life_count | plus: 1 %}
+  {% endcase %}
+{% endfor %}
+{% capture news_counts %}{{ news_posts.size }},{{ results_count }},{{ people_count }},{{ life_count }}{% endcapture %}
+<div class="wrap pub-options">
+  {% if page.lang == 'en' %}
+  {% include filter-tabs.html param="category" label="News by topic" keys="all,results,people,life" labels="All,Research,People,Lab life" counts=news_counts %}
+  {% else %}
+  {% include filter-tabs.html param="category" label="소식 분류" keys="all,results,people,life" labels="전체,연구 성과,구성원,연구실 생활" counts=news_counts %}
+  {% endif %}
+  <p class="filter-detail" hidden><span></span> <button type="button">{% if page.lang == 'en' %}Show all news{% else %}전체 소식 보기{% endif %}</button></p>
+</div>
+<span class="sr-only" role="status" id="total">{{ news_posts.size }}{% if page.lang == 'ko' %}건{% elsif news_posts.size == 1 %} story{% else %} stories{% endif %}</span>
+{% assign years = news_posts | group_by_exp: 'entry', 'entry.date | date: "%Y"' %}
+{% for year in years %}
+  <section class="year wrap" data-group>
+    <h2>{{ year.name }}</h2>
+    <div>
+      {% for entry in year.items %}
+        {% assign title = entry.home_title | default: entry.title %}
+        {% assign category = site.data.news_categories[entry.news_category] %}
+        <article class="row{% if entry.preview_image %} with-photo{% endif %}" data-c="{{ entry.news_category | escape }}" data-g="{{ category.filter }}">
+          <p class="when"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{% if page.lang == 'en' %}{{ entry.date | date: "%B %-d" }}{% else %}{{ entry.date | date: "%-m월 %-d일" }}{% endif %}</time> <span class="kind">{{ category[page.lang] | escape }}</span></p>
+          <div>
+            <h3><a href="{{ entry.url | relative_url }}">{{ title | escape }}</a></h3>
+            {% if entry.summary %}<p class="text">{{ entry.summary | escape }}</p>{% endif %}
+          </div>
+          {% if entry.preview_image %}
+            <img src="{{ entry.preview_image | prepend: '/assets/media/' | relative_url | escape }}"{% if entry.preview_thumb %} srcset="{{ entry.preview_thumb | prepend: '/assets/thumbs/' | relative_url | escape }} 1x"{% endif %}{% if entry.preview_center %} style="object-position:50% 50%"{% endif %} alt="{{ entry.preview_image_alt | default: title | escape }}" width="{{ entry.preview_image_width }}" height="{{ entry.preview_image_height }}" loading="lazy" decoding="async">
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}

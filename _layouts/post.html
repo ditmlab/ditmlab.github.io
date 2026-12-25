@@ -1,25 +1,34 @@
 ---
 layout: default
 ---
-
-<section class="post-hero">
-  <div class="container">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-hero-meta">
-      {% assign is_award = false %}
-      {% if page.categories contains 'award' %}{% assign is_award = true %}{% endif %}
-      {% if page.tags contains 'award' %}{% assign is_award = true %}{% endif %}
-      {% if is_award %}<span class="post-badge post-badge--award">Award</span>{% endif %}
-      <p class="post-meta">{{ page.date | date: "%Y-%m-%d" }}{% if page.author %} · {{ page.author }}{% endif %}</p>
-    </div>
-    {% if page.summary %}<p class="post-summary">{{ page.summary }}</p>{% endif %}
+{% include news-list.html %}
+{% assign plain = content | strip_html | strip %}
+{% assign topic = site.data.news_categories[page.news_category] %}
+<article class="post wrap">
+  <div class="post-meta">
+    {% include news-date.html date=page.date %}
+    {% if topic %}<a href="{{ news_index | relative_url }}?category={{ page.news_category | url_encode }}" aria-label="{{ topic[page.lang] | escape }}{% if page.lang == 'en' %}, all news in this category{% else %} 소식 모두 보기{% endif %}">{{ topic[page.lang] | escape }}</a>{% endif %}
   </div>
-</section>
-
-<section class="section post-body">
-  <div class="container">
-    <article class="post-content post-card">
-      {{ content }}
-    </article>
-  </div>
-</section>
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}{% unless plain contains page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endunless %}{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
+<nav class="steps wrap" data-category="{{ page.news_category | escape }}" aria-label="{% if page.lang == 'en' %}Other news{% else %}다른 소식{% endif %}">
+  {% include news-steps.html entries=news_posts %}
+</nav>
+{% comment %}site.js swaps these in when the reader arrives from a filtered list: one for the tab, one for the exact category.{% endcomment %}
+{% assign page_topic = site.data.news_categories[page.news_category] %}
+{% if page_topic.filter %}
+{% assign same_filter = '' | split: ',' %}
+{% for entry in news_posts %}
+  {% assign entry_topic = site.data.news_categories[entry.news_category] %}
+  {% if entry_topic.filter == page_topic.filter %}{% assign same_filter = same_filter | push: entry %}{% endif %}
+{% endfor %}
+<template data-scope="{{ page_topic.filter }}">{% include news-steps.html entries=same_filter filtered='yes' %}</template>
+{% endif %}
+{% if page.news_category and page.news_category != page_topic.filter %}
+{% assign same_category = news_posts | where: 'news_category', page.news_category %}
+<template data-scope="{{ page.news_category | escape }}">{% include news-steps.html entries=same_category filtered='yes' %}</template>
+{% endif %}

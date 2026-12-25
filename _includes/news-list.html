@@ -1,0 +1,7 @@
+{%- if page.lang == 'en' -%}
+  {%- assign news_posts = site.pages | where: 'section', 'post' | where: 'lang', 'en' | sort: 'date' | reverse -%}
+  {%- assign news_index = '/en/news/' -%}
+{%- else -%}
+  {%- assign news_posts = site.posts | where: 'lang', 'ko' -%}
+  {%- assign news_index = '/news.html' -%}
+{%- endif -%}

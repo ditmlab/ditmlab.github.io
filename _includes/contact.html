@@ -1,0 +1,11 @@
+{%- assign loc = site.data.location -%}
+{% if page.lang == 'en' %}
+<header class="head wrap"><h1>Contact</h1><p>{{ loc.en.intro | escape }}</p></header>
+<section class="place wrap"><img src="{{ '/assets/media/building.jpg' | relative_url }}" alt="A Yonsei University building" loading="lazy" decoding="async"><div><dl class="facts"><div><dt>Email</dt><dd><a href="mailto:{{ loc.email | escape }}">{{ loc.email | escape }}</a></dd></div><div><dt>Phone</dt><dd><a href="tel:{{ loc.tel | escape }}">{{ loc.phone_en | escape }}</a></dd></div><div><dt>Address</dt><dd><span id="addr">{{ loc.en.building | escape }}, {{ loc.en.university | escape }}, {{ loc.en.street | escape }} {{ loc.postcode | escape }}</span></dd></div><div><dt>Rooms</dt><dd>Student office {{ loc.student_room | escape }}<br>Faculty office {{ loc.faculty_room | escape }}</dd></div></dl>
+      <div class="acts"><a class="btn" href="https://map.kakao.com/?q={{ loc.map_query | url_encode | replace: '+', '%20' }}">Find on KakaoMap</a><button class="btn quiet copy" type="button">Copy address</button></div><p class="copied" role="status"></p></div></section>
+{% else %}
+<header class="head wrap"><h1>연락처</h1><p>{{ loc.ko.intro | escape }}</p></header>
+<section class="place wrap"><img src="{{ '/assets/media/building.jpg' | relative_url }}" alt="연세대학교 건물 전경" loading="lazy" decoding="async"><div><dl class="facts"><div><dt>이메일</dt><dd><a href="mailto:{{ loc.email | escape }}">{{ loc.email | escape }}</a></dd></div><div><dt>전화</dt><dd><a href="tel:{{ loc.tel | escape }}">{{ loc.phone | escape }}</a></dd></div><div><dt>주소</dt><dd><span id="addr">{{ loc.ko.street | escape }} {{ loc.ko.university | escape }} {{ loc.ko.building | escape }} ({{ loc.postcode | escape }})</span></dd></div><div><dt>호실</dt><dd>학생 연구실 {{ loc.student_room | escape }}호<br>교수 연구실 {{ loc.faculty_room | escape }}호</dd></div></dl>
+      <div class="acts"><a class="btn" href="https://map.kakao.com/?q={{ loc.map_query | url_encode | replace: '+', '%20' }}">카카오맵에서 찾기</a><button class="btn quiet copy" type="button">주소 복사</button></div><p class="copied" role="status"></p></div></section>
+{% endif %}
+{% include join.html %}

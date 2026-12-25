@@ -1,21 +1,28 @@
 title: DITM Lab
-baseurl: ""
-url: "https://ditmlab.yonsei.ac.kr"
+url: https://ditmlab.yonsei.ac.kr
+baseurl: ''
+lang: ko
+timezone: Asia/Seoul
 markdown: kramdown
+plugins:
+- jekyll-sitemap
+google_analytics: G-P2NSK1LZBW
+exclude:
+- Gemfile
+- Gemfile.lock
+- vendor
+- README.md
+- docs
+- scripts
+- _tools
+- _news
+- requirements.txt
+- .githooks
+- .github
+- _site
+- node_modules
+- .bundle
+personal_url: https://namilkim.github.io/
 permalink: pretty
 
-# Allow search engines to index this public website.
-noindex: false
-
-# DITM Lab Website (GA4); loaded only in production builds.
-google_analytics: "G-P2NSK1LZBW"
-
-plugins:
-  - jekyll-sitemap
-
-exclude:
-  - MAINTENANCE.md
-  - Gemfile
-  - Gemfile.lock
-  - vendor
-  - .bundle
+theme: null

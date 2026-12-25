@@ -1,0 +1,13 @@
+{% comment %}Sort the years, preserving the editorial order of papers within each year.{% endcomment %}
+{% include news-list.html %}
+{% assign pub_years = include.items | group_by: "year" | sort: "name" | reverse %}
+{% for pub_year in pub_years %}
+<section class="year wrap" data-group>
+  <{{ include.year_heading }}>{{ pub_year.name | escape }}</{{ include.year_heading }}>
+  <div>
+    {% for item in pub_year.items %}
+      {% include paper.html entry=item heading=include.paper_heading %}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

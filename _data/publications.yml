@@ -1,12 +1,17 @@
 # Publications data
 # Fields:
 # - title (required)
-# - authors
+# - authors (교신저자 이름 바로 뒤에 * 표시)
+# - students: [sim-haewon, kim-soobin] (members.yml의 id를 사용합니다. 참여 학생이 없으면 생략합니다.)
+# - title_en, authors_en, venue_en (영문 논문 페이지에서 우선 사용)
+# - indexes, award, award_en (선택, 학생별 연구 성과에 표시)
+# - lang: ko (한글 저자·학술지), title_lang: ko (논문 제목도 한글인 경우)
 # - venue
 # - year (number)
 # - note (e.g., FT50, UTD24)
 # - featured (optional boolean; 대표논문)
 # - url (optional)
+# - related_news (optional; 관련 국문 소식의 permalink. 영문 페이지는 그 글의 영문판으로 자동 연결)
 
 - title: "How does artificial intelligence improve human decision-making? Evidence from the AI-powered Go program"
   authors: "Sukwoong Choi, Hyo Kang, Namil Kim*, and Junsik Kim"
@@ -15,7 +20,6 @@
   note: "UTD24, FT50"
   tags: ["AI"]
   url: https://doi.org/10.1002/smj.3694
-  student_involved: false
   featured: true
 
 - title: "How digital platforms affect local entrepreneurial activities: Evidence from the staggered entry of craigslist"
@@ -25,7 +29,6 @@
   note: "FT50"
   tags: ["DT", "TM"]
   url: https://doi.org/10.1002/sej.1538
-  student_involved: false
   featured: true
 
 - title: "Anti-labor environments and employee entrepreneurship: Evidence from right-to-work laws"
@@ -35,7 +38,7 @@
   note: "FT50"
   tags: ["TM"]
   url: https://doi.org/10.1002/sej.70006
-  student_involved: false
+  related_news: /news/2025/12/16/sme-feature-sej/
   featured: true
 
 - title: "The dual edges of AI: Advancing knowledge while reducing diversity"
@@ -44,7 +47,6 @@
   year: 2025
   tags: ["AI"]
   url: https://doi.org/10.1093/pnasnexus/pgaf138
-  student_involved: false
   featured: false
 
 - title: "Is SME performance enhanced by preferential government policies? Evidence from the small-scale reservation industry policy in Korea"
@@ -53,18 +55,16 @@
   year: 2025
   tags: ["TM"]
   url: https://doi.org/10.1080/13504851.2023.2281288
-  student_involved: false
   featured: false
 
 
-- title: "Connecting the dots between democracy and innovation: The mediating role of economic freedom and press freedom"
+- title: "Connecting the dots between democracy and innovation: The role of pro-market institutions and information processing"
   authors: "Hyungseok Yoon, Christopher Boudreaux, and Namil Kim*"
   venue: "Research Policy"
   year: 2024
   note: "FT50"
   tags: ["DT", "TM"]
   url: https://doi.org/10.1016/j.respol.2024.105057
-  student_involved: false
   featured: true
 
 - title: "Do political events have an impact on stock indices? Empirical research on emerging countries"
@@ -73,7 +73,6 @@
   year: 2024
   tags: ["TM"]
   url: https://doi.org/10.1080/13504851.2022.2140750
-  student_involved: false
   featured: false
 
 
@@ -84,7 +83,6 @@
   note: "FT50"
   tags: ["DT"]
   url: https://doi.org/10.1016/j.jbusvent.2023.106359
-  student_involved: false
   featured: true
 
 
@@ -95,7 +93,6 @@
   note: "FT50"
   tags: ["TM", "DT"]
   url: https://doi.org/10.1016/j.respol.2015.02.001
-  student_involved: false
   featured: true
 
 
@@ -105,7 +102,6 @@
   year: 2026
   tags: ["DT", "TM"]
   url: https://doi.org/10.1016/j.technovation.2025.103381
-  student_involved: false
   featured: false
 
 - title: "Industrial leadership changes without technological discontinuity: modularization, institution-led market discontinuity, and market development strategy"
@@ -114,7 +110,6 @@
   year: 2022
   tags: ["TM"]
   url: https://doi.org/10.1016/j.techfore.2022.121688
-  student_involved: false
   featured: false
 
 - title: "International alliance formations: The role of brokerage in technology competition networks"
@@ -123,7 +118,6 @@
   year: 2022
   tags: ["TM"]
   url: https://doi.org/10.1016/j.jbusres.2022.02.007
-  student_involved: false
   featured: false
 
 - title: "Concentrate or disperse? The relationship between major customer concentration and supplier profitability and the moderating role of insider ownership"
@@ -132,7 +126,6 @@
   year: 2020
   tags: ["TM"]
   url: https://doi.org/10.1016/j.jbusres.2019.09.033
-  student_involved: false
   featured: false
 
 - title: "Are social entrepreneurs more risk-averse?"
@@ -141,7 +134,6 @@
   year: 2019
   tags: ["TM"]
   url: https://doi.org/10.1080/13504851.2018.1524122
-  student_involved: false
   featured: false
 
 - title: "A cross-national study of knowledge, government intervention, and innovative nascent entrepreneurship"
@@ -150,7 +142,6 @@
   year: 2018
   tags: ["TM"]
   url: https://doi.org/10.1016/j.jbusres.2017.11.040
-  student_involved: false
   featured: false
 
 - title: "Do your social media lead you to make social deal purchases? Consumer-generated social referrals for sales via social commerce"
@@ -159,34 +150,33 @@
   year: 2018
   tags: ["DT"]
   url: https://doi.org/10.1016/j.ijinfomgt.2017.10.006
-  student_involved: false
   featured: false
 
 - title: "A Study on Substitutability and Complementarity of Music Downloading and Streaming and the Moderating Role of LTE Penetration on Its Relationship"
   authors: "허경석, 최석웅, 김남일*, 김원준"
+  lang: ko
   venue: "한국콘텐츠학회논문지"
   year: 2018
   tags: ["DT"]
   url: https://doi.org/10.5392/JKCA.2018.18.05.490
-  student_involved: false
   featured: false
 
 - title: "The Effect of Alliance Activity on Patent Litigation: In the Case of Printed Electronics"
   authors: "강민정, 유재원, 김원준*, 김남일"
+  lang: ko
   venue: "기술혁신학회지"
   year: 2018
   tags: ["TM"]
   url: https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002336423
-  student_involved: false
   featured: false
 
 - title: "Learning from Others' Failure and Successful Innovation in Entrepreneurship: Evidence from France"
-  authors: "Carole Hascoet,  김남일,  김원준,  강재원*"
+  authors: "Carole Hascoet, 김남일, 김원준, 강재원*"
+  lang: ko
   venue: "기업가정신과 벤처연구"
   year: 2018
   tags: ["TM"]
   url: https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002369636
-  student_involved: false
   featured: false
 
 - title: "The effect of patent protection on firms’ market value: The case of the renewable energy sector"
@@ -195,32 +185,55 @@
   year: 2018
   tags: ["TM"]
   url: https://doi.org/10.1016/j.rser.2017.08.001
-  student_involved: false
   featured: false
 
 - title: "플랫폼 AI 공개 정책 이후 콘텐츠 공급과 채널 활동 변화 : 유튜브 AI 커버 시장을 중심으로"
-  authors: "심해원, 김수빈, 김남일"
+  title_lang: ko
+  authors: "심해원, 김수빈, 김남일*"
+  lang: ko
   venue: "한국콘텐츠학회 논문지"
   year: 2026
   tags: ["DT", "AI"]
   url: https://doi.org/10.5392/JKCA.2026.26.08.703
-  student_involved: true
+  students: ["sim-haewon", "kim-soobin"]
+  # DBpia https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12950955
+  title_en: "Content Supply and Channel Activity Following an AI Disclosure Policy : Evidence from the YouTube AI Cover Market"
+  authors_en: "Haewon Sim, Soobin Kim, and Namil Kim*"
+  venue_en: "The Journal of the Korea Contents Association"
+  indexes: ["KCI"]
   featured: false
 
 - title: "생성형 AI 도입 이후 Q&A 플랫폼 사용자 질문 행태 변화 : 도구적(Utilitarian) 키워드 중심으로"
-  authors: "심해원, 김남일"
+  title_lang: ko
+  authors: "심해원, 김남일*"
+  lang: ko
   venue: "경영정보학연구"
   year: 2025
   tags: ["DT", "AI"]
   url: https://doi.org/10.14329/isr.2025.27.4.443
-  student_involved: true
+  related_news: /award/2025/11/01/award/
+  students: ["sim-haewon"]
+  # eArticle https://www.earticle.net/Article/A476261 · KCI ART003270847
+  title_en: "The Impact of Generative AI on User Behavior in Q&A Platforms : A Focus on Utilitarian Information Seeking"
+  authors_en: "Haewon Sim and Namil Kim*"
+  venue_en: "Information Systems Review"
+  indexes: ["KCI"]
+  award: "㈜영림원소프트랩 최우수 논문상 수상"
+  award_en: "YoungLimWon Soft Lab Best Paper Award"
   featured: false
 
 - title: "AI 에이전트 서비스 개편에 따른 사용자 인식 변화: 감성 및 토픽 기반 시계열 영향 분석"
-  authors: "이하람, 김남일"
+  title_lang: ko
+  authors: "이하람, 김남일*"
+  lang: ko
   venue: "인터넷전자상거래연구"
   year: 2025
   tags: ["DT", "AI"]
   url: https://doi.org/10.37272/JIECR.2025.8.25.4.79
-  student_involved: true
+  students: ["lee-haram"]
+  # DBpia https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12342283
+  title_en: "User Perception Changes Following AI Agent Service Reorganization: A Time-Series Impact Analysis Based on Sentiment and Topic"
+  authors_en: "Haram Lee and Namil Kim*"
+  venue_en: "Journal of Internet Electronic Commerce Research"
+  indexes: ["KCI"]
   featured: false
